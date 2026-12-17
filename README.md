@@ -2,9 +2,9 @@
 
 Penny is a pencil who lives on your Windows screen, talks with you, and draws while she teaches.
 
-[![Penny draws while she explains](media/penny-demo.gif)](media/penny-demo.mp4)
+https://github.com/user-attachments/assets/77dc3e4a-4c32-4638-9760-7d4ba7826c97
 
-**[Watch the video with sound](media/penny-demo.mp4)** (3 and a half minutes). The answers, her voice and the lesson drawings are Penny's own; I'm the one asking. The waits and one failed try at opening a PDF are cut.
+**Turn the sound on** (3 and a half minutes). The answers, her voice and the lesson drawings are Penny's own; I'm the one asking. The waits and one failed try at opening a PDF are cut.
 
 <details>
 <summary><b>What a lesson feels like</b></summary>
