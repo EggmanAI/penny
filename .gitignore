@@ -22,4 +22,4 @@ models/
 .scratch/
 
 # Private Claude theme (Anthropic trademark: never committed to public repo)
-penny_themes/theme_claude.py
+app/penny_themes/theme_claude.py

@@ -25,7 +25,7 @@ from pathlib import Path
 import numpy as np
 
 warnings.filterwarnings("ignore")
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # the project folder
 MODELS = HERE / "models"
 RATE, BLOCK = 16000, 640  # 40 ms
 PRE_ROLL_S = 1.5  # kept from before the wake word was recognised

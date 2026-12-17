@@ -10,7 +10,7 @@ import threading
 from ctypes import wintypes
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # the project folder
 NAME = "penny" if (HERE / "penny_plans.py").exists() else "penny-app"  # both versions can live on one PC
 HOME = Path.home() / f".{NAME}"
 FILE = HOME / "settings.json"
@@ -143,8 +143,8 @@ def set_autostart(on):
 
     link.parent.mkdir(parents=True, exist_ok=True)
     target = str(HERE / ".venv/Scripts/pythonw.exe")
-    args = f'"{HERE / "penny_app.pyw"}" --background'
-    icon = f"{HERE / 'penny.ico'},0"
+    args = f'"{HERE / "app" / "penny_app.pyw"}" --background'
+    icon = f"{HERE / 'app' / 'penny.ico'},0"
     ps = (
         "$s = (New-Object -ComObject WScript.Shell).CreateShortcut($env:PENNY_LNK); "
         "$s.TargetPath = $env:PENNY_TGT; $s.Arguments = $env:PENNY_ARG; "

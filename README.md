@@ -6,7 +6,8 @@ Penny is a pencil who lives on your Windows screen, talks with you, and draws wh
 
 **[Watch the video with sound](media/penny-demo.mp4)** (3 and a half minutes). The answers, her voice and the lesson drawings are Penny's own; I'm the one asking. The waits and one failed try at opening a PDF are cut.
 
-## What it feels like
+<details>
+<summary><b>What a lesson feels like</b></summary>
 
 You have a tricky page open and you speak out loud:
 
@@ -26,7 +27,18 @@ You have a tricky page open and you speak out loud:
 
 You can interrupt her at any moment. Just start talking and she stops and listens.
 
+</details>
+
 ## What she can do
+
+- **Draws on your screen** while she explains, over whatever you have open.
+- **Shares a whiteboard with you**, and checks what you draw.
+- **Studies PDFs with you**: highlights, fills in answers, and never changes your file.
+- **Lets you interrupt.** Start talking and she stops and listens.
+- **Quizzes you**, and asks again later about what you missed.
+
+<details>
+<summary><b>Everything she can do</b></summary>
 
 - **Draw right on your screen.** She explains out loud and sketches by hand, stroke by stroke, over whatever window you have open.
 - **A real whiteboard.** Say "open the whiteboard". You get a pen, a highlighter, an eraser, eight colours, undo and as many pages as you like; she writes and draws next to you. Make it white, dark, a school blackboard, a notebook or a night sky, with dots, a grid or lines. Closing it keeps everything, and one button saves all pages as a PDF.
@@ -38,6 +50,8 @@ You can interrupt her at any moment. Just start talking and she stops and listen
 - **Quizzes that stick.** Answer with buttons, out loud, or by drawing. When you miss something, she remembers it and asks you again after 10 minutes, then a day, then longer.
 - **Natural conversation.** Talk over her whenever a question pops up; she stops immediately and listens.
 - **Small tasks on your PC.** Ask her to open a site or set a timer. Anything risky asks for your permission first.
+
+</details>
 
 ## Setup
 
@@ -51,7 +65,8 @@ You need Windows 10 or 11, about 3 GB of free disk space, and a microphone. Head
 
 To pick another model later, right-click her icon by the clock and choose "Change model".
 
-## Which AI to connect
+<details>
+<summary><b>Which AI to connect, and what it costs</b></summary>
 
 **Penny works best with Claude.** She was built and tested with Claude Sonnet, and it is picked for you when you connect.
 
@@ -67,6 +82,8 @@ As a rough idea: with Claude Sonnet a question costs about one cent, so an hour 
 
 A Claude or ChatGPT *subscription* does not work here. Their makers do not allow other apps to use it.
 
+</details>
+
 ## How finished is this?
 
 This is an early version, made for Windows 10 and 11.
@@ -75,7 +92,8 @@ This is an early version, made for Windows 10 and 11.
 - GPT, Gemini and local models can be connected, but nobody has tried a whole lesson with them yet. Connecting through OpenRouter or a key was only checked with stand-ins. Please open an issue if something does not work.
 - Penny listens to English.
 
-## Things to say
+<details>
+<summary><b>Things to say</b></summary>
 
 | Say this | What Penny does |
 | --- | --- |
@@ -85,13 +103,16 @@ This is an early version, made for Windows 10 and 11.
 | "Set a timer for 10 minutes" | Starts a timer on your PC |
 | "Open ..." | Opens a website for you |
 
+</details>
+
 ## Privacy
 
 - **Hearing and speaking stay on your PC.** Penny listens with NVIDIA Parakeet and speaks with Kokoro right on your machine. The sound of your voice is never sent anywhere.
 - **What the model gets.** When you talk to Penny, the words you said (as text), the last few minutes of your conversation, the text of the PDF in front of you and, when your question seems to need it, a picture of your screen go to the model you chose. Say "Penny" once to start: from then on you talk normally, and she goes on listening for a minute and a half after each answer (15 minutes on the blackboard or in a PDF). While the pencil is on your screen, she is listening, and something you say to someone else in the room can be sent too. After that nothing is sent until you say "Penny" again. If you never want to say her name, switch on "Always listen" in the settings; it uses more tokens and sends more of what is said around you.
 - **Risky actions ask first.** Before doing anything sensitive on your PC, Penny checks with you.
 
-## Questions people ask
+<details>
+<summary><b>Questions people ask</b></summary>
 
 ### She does not hear me
 
@@ -104,6 +125,8 @@ Hearing and speaking run on your own PC, and replies come from the model you cho
 ### Can she do my homework?
 
 Penny is built to help you understand the work, not just hand over answers. She explains step by step, lets you draw or say your own attempt, shows what is right and what needs fixing, and comes back to quiz you on the parts you missed.
+
+</details>
 
 ## How to help
 

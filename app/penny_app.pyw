@@ -36,7 +36,7 @@ from penny_stage import BAR, WORLDS, Stage
 from penny_surfaces import DEFAULT_COLOUR, PATTERNS, tint
 from penny_tools import INKS, LETTERS, SIZES
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(__file__).resolve().parents[1]  # the project folder
 PYTHON = HERE / ".venv" / "Scripts" / "python.exe"
 CONFIRM = re.compile(r"\[confirm\] (.*) Run it\? \[y/N\] $")
 YES = re.compile(
@@ -153,7 +153,7 @@ class Speech(QObject):
         self.start()
 
     def start(self):
-        self.process.start(str(PYTHON), ["-u", str(HERE / "penny_speech.py")])
+        self.process.start(str(PYTHON), ["-u", str(HERE / "app" / "penny_speech.py")])
 
     def ended(self, *_):
         self.ready, self.buffer = False, b""
@@ -1770,7 +1770,7 @@ def make_tray(app, penny):
 def main():
     app = QApplication(sys.argv)
     app.setQuitOnLastWindowClosed(False)
-    app.setWindowIcon(QIcon(str(HERE / "penny.ico")))
+    app.setWindowIcon(QIcon(str(HERE / "app" / "penny.ico")))
     background = "--background" in sys.argv
     # One copy only: a second start opens the Penny Home window in the running instance.
     socket = QLocalSocket()

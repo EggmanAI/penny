@@ -526,7 +526,7 @@ class HomeWindow(QMainWindow, PlanRows):
 
         self.setWindowTitle("Penny")
         self.setFont(QFont("Segoe UI", 10))
-        icon_path = HERE / "penny.ico"
+        icon_path = HERE / "app" / "penny.ico"
         if icon_path.exists():
             self.setWindowIcon(QIcon(str(icon_path)))
         self.resize(900, 640)

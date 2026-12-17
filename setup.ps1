@@ -32,7 +32,7 @@ try {
     }
 
     Write-Step 2 'My parts'
-    & $uv pip install --quiet --python .venv\Scripts\python.exe -e . -r penny-requirements.txt
+    & $uv pip install --quiet --python .venv\Scripts\python.exe -e . -r app\penny-requirements.txt
     if ($LASTEXITCODE) { throw 'Some parts did not install. Check your internet and run me again.' }
 
     Write-Step 3 'My ears and my voice (about 1 GB, this takes the longest)'
@@ -65,9 +65,9 @@ try {
     Write-Step 4 'My place on your desktop'
     $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Penny.lnk'))
     $link.TargetPath = "$PSScriptRoot\.venv\Scripts\pythonw.exe"
-    $link.Arguments = "`"$PSScriptRoot\penny_app.pyw`""
+    $link.Arguments = "`"$PSScriptRoot\app\penny_app.pyw`""
     $link.WorkingDirectory = "$PSScriptRoot"
-    $link.IconLocation = "$PSScriptRoot\penny.ico,0"
+    $link.IconLocation = "$PSScriptRoot\app\penny.ico,0"
     $link.Description = 'Penny, the pencil who teaches'
     $link.Save()
 

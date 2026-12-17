@@ -25,7 +25,7 @@ from penny_models import friendly_error  # noqa: E402
 @pytest.fixture
 def penny():
     """The timing part of the app, without windows, voice or model."""
-    path = str(Path(__file__).resolve().parents[1] / "penny_app.pyw")
+    path = str(Path(__file__).resolve().parents[1] / "app" / "penny_app.pyw")
     loader = importlib.machinery.SourceFileLoader("penny_app_under_test", path)
     app = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
     loader.exec_module(app)

@@ -113,6 +113,7 @@ freefall = ["tested_models.json", "update_keys.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["app", "src"]
 addopts = "-q"
 
 # CI gate (make ci, docs in CONTRIBUTING.md). Ruff runs on every Python file in

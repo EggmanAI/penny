@@ -262,7 +262,7 @@ def pc_stats():
     return out
 
 
-def token_use(folder=Path(__file__).resolve().parent / "runs"):
+def token_use(folder=Path(__file__).resolve().parents[1] / "runs"):
     """What today's requests took, from the engine's own logs."""
     out = {"requests": 0, "new": 0, "cached": 0}
     for log in folder.glob(time.strftime("%Y%m%d") + "-*.jsonl"):

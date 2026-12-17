@@ -103,7 +103,7 @@ def penny(monkeypatch, tmp_path):
     import importlib.machinery
     import importlib.util
 
-    loader = importlib.machinery.SourceFileLoader("penny_app", str(Path(__file__).resolve().parents[1] / "penny_app.pyw"))
+    loader = importlib.machinery.SourceFileLoader("penny_app", str(Path(__file__).resolve().parents[1] / "app" / "penny_app.pyw"))
     app = importlib.util.module_from_spec(importlib.util.spec_from_loader("penny_app", loader))
     loader.exec_module(app)
 

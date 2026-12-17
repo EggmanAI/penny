@@ -195,7 +195,7 @@ def penny_app():
     import importlib.machinery
     import importlib.util
 
-    loader = importlib.machinery.SourceFileLoader("penny_app_board", str(ROOT / "penny_app.pyw"))
+    loader = importlib.machinery.SourceFileLoader("penny_app_board", str(ROOT / "app" / "penny_app.pyw"))
     module = importlib.util.module_from_spec(importlib.util.spec_from_loader("penny_app_board", loader))
     loader.exec_module(module)
     return module
