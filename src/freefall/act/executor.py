@@ -1,0 +1,196 @@
+"""Executor: runs validated commands as OS input (live) or prints them (dry-run)."""
+
+from __future__ import annotations
+
+import asyncio
+import sys
+from copy import deepcopy
+from dataclasses import dataclass, field
+from typing import Callable
+
+from ..clock import SessionClock
+from ..commands import ELEMENT_VERBS, Command
+from ..safety.killswitch import KillSwitch
+from ..types import Frame
+from .events import HeldState, OSEvent, plan_events, release_all
+from .mapping import Mapping
+from .show import event, shows
+
+INPUT_VERBS = {"move", "click", "double", "drag", "scroll", "type", "press", "hold", "release", "wait"}
+
+
+@dataclass
+class ExecResult:
+    command: Command
+    events: list[OSEvent] = field(default_factory=list)
+    posted_t: float | None = None  # session time the last OS event was posted
+    # A remote client's own clock when it posted the input (its ack's `at`),
+    # comparable with frames' `captured`; None for local input.
+    posted_client_t: float | None = None
+    injected: bool = False
+    error: str | None = None
+    opened_app: str | None = None
+
+
+class Executor:
+    def __init__(self, backend, clock: SessionClock, killswitch: KillSwitch | None = None, live: bool = False):
+        self.backend = backend
+        self.clock = clock
+        self.killswitch = killswitch or KillSwitch()
+        self.live = live
+        self.user_event_count: Callable[[], int] | None = None
+        self.show = None  # act/show.py: called with every drawing and pointer move, for an overlay
+        self.elements = None  # act/elements_win.WindowElements, when this run has an element table
+        self.held = HeldState()
+        # Where the last posted pointer event went, and where the held mouse
+        # button went down: release_all lets go there.
+        self.pointer: tuple[float, float] | None = None
+        self.pressed_at: tuple[float, float] | None = None
+
+    async def execute(self, cmd: Command, frame: Frame | None) -> ExecResult:
+        res = ExecResult(cmd)
+        if self.show is not None and shows(cmd.verb):
+            if (what := event(cmd, frame)) is not None:
+                self.show(what)
+            res.posted_t = self.clock.now()
+            return res
+        if cmd.verb in ELEMENT_VERBS and self.elements is not None:
+            return await self._element(cmd, res)
+        if cmd.verb in ELEMENT_VERBS:
+            # Only a client that sent the element table can act on its ids.
+            res.error = "element commands need a client with an element table"
+            return res
+        if cmd.verb == "open" and self.live and sys.platform == "win32":
+            from .apps_win import open_name
+
+            res.error = await asyncio.to_thread(open_name, cmd.args["text"])
+            res.posted_t = self.clock.now()
+            res.injected = res.error is None
+            return res
+        if cmd.verb == "open" and self.live:
+            # Opening apps and folders is done by the Freefall app client.
+            res.error = "open needs the Freefall app client"
+            return res
+        if cmd.verb == "copy" and self.live:
+            res.error = "copy needs the Freefall app client"
+            return res
+        if cmd.verb not in INPUT_VERBS:
+            res.posted_t = self.clock.now()
+            return res
+        try:
+            mapping = Mapping.for_frame(frame) if frame is not None else None
+            res.events = plan_events(cmd, mapping, deepcopy(self.held))
+        except Exception as exc:
+            res.error = str(exc)
+            return res
+        return await self._post(res)
+
+    async def _element(self, cmd: Command, res: ExecResult) -> ExecResult:
+        """`press #N`, `type #N "text"`, `focus #N`: find the element again, then click its middle.
+        A field that takes the focus when asked is typed into without a click."""
+        try:
+            x, y, focused = await self.elements.locate(cmd, focus=self.live and cmd.verb != "el_press")
+        except LookupError as exc:
+            res.error = f"stale_target: {exc}"
+            return res
+        except Exception as exc:
+            res.error = f"stale_target: the app did not answer ({type(exc).__name__})"
+            return res
+        if not focused:
+            res.events = [
+                OSEvent("mouse_move", x, y),
+                OSEvent("mouse_down", x, y),
+                OSEvent("mouse_up", x, y),
+            ]
+        if cmd.verb == "el_type":
+            if not focused:
+                res.events.append(OSEvent("sleep", ms=60))
+            typing = Command(verb="type", args={"text": cmd.args["text"]}, raw=cmd.raw)
+            res.events += plan_events(typing, None, deepcopy(self.held))
+        return await self._post(res)
+
+    async def _post(self, res: ExecResult) -> ExecResult:
+        try:
+            await self._post_events(res)
+        except BaseException:
+            self.release_all()
+            raise
+        if res.error:
+            self.release_all()
+        res.posted_t = self.clock.now()
+        res.injected = self.live and res.error is None
+        return res
+
+    async def _post_events(self, res: ExecResult) -> None:
+        prev: OSEvent | None = None
+        count = self.user_event_count if self.live and res.command.verb in ("type", "el_type") else None
+        before = count() if count is not None else 0
+        posted = 0
+        for index, ev in enumerate(res.events, 1):
+            if self.killswitch.stopped:
+                res.error = "stopped by kill switch"
+                break
+            if ev.kind == "sleep":
+                await asyncio.sleep(ev.ms / 1000.0)
+                continue
+            if self.live and prev is not None and prev.kind == "mouse_move" and ev.kind == "mouse_down":
+                await asyncio.sleep(0.015)  # let the target see hover before the press
+            if self.killswitch.stopped:
+                res.error = "stopped by kill switch"
+                break
+            if self.show is not None and ev.kind in ("mouse_move", "mouse_down"):
+                spot = (ev.x, ev.y) if ev.x is not None and ev.y is not None else self.pointer
+                if spot is not None:
+                    self.show({"kind": "click" if ev.kind == "mouse_down" else "act", "at": list(spot)})
+            self.backend.post(ev)
+            posted = index
+            if self.live and ev.kind == "unicode":
+                # Backends pace each chunk synchronously. Let queued stops run
+                # before the next chunk or a following command such as Enter.
+                await asyncio.sleep(0)
+                if self.killswitch.stopped:
+                    res.error = "stopped by kill switch"
+                    break
+                if count is not None and count() != before:
+                    res.error = "typing interrupted by user input"
+                    break
+            if ev.kind == "key_down" and ev.key not in self.held.keys:
+                self.held.keys.append(ev.key)
+            elif ev.kind == "key_up" and ev.key in self.held.keys:
+                self.held.keys.remove(ev.key)
+            elif ev.kind == "mouse_down":
+                self.held.button = ev.button
+                # `hold mouse` goes down where the last move left the pointer.
+                self.pressed_at = (ev.x, ev.y) if ev.x is not None and ev.y is not None else self.pointer
+            elif ev.kind == "mouse_up":
+                self.held.button = None
+                self.pressed_at = None
+            if ev.x is not None and ev.y is not None:
+                self.pointer = (ev.x, ev.y)
+            prev = ev
+        if self.live and res.error:
+            # The CLI reports these events as posted. Omit the unsent tail.
+            del res.events[posted:]
+
+    def release_all(self) -> list[OSEvent]:
+        """Let go of every held key and button: Esc twice, a stop, a failed
+        line, a lost screen or the end of a run. A held mouse button is
+        dragged back to where it went down and let go there, since a button
+        fires where it is released. Posts even after the kill switch: it only
+        lets go. A `release all` line from the planner is planned like any
+        line and lets go where the pointer is."""
+        back = self.pressed_at if self.held.button else None
+        self.pressed_at = None
+        evs = release_all(self.held)
+        if back is not None:
+            x, y = back
+            evs = [OSEvent("mouse_drag", x, y, button=evs[0].button)] + [
+                OSEvent("mouse_up", x, y, button=e.button) if e.kind == "mouse_up" else e for e in evs
+            ]
+            self.pointer = back
+        for ev in evs:
+            try:
+                self.backend.post(ev)
+            except Exception:
+                pass
+        return evs

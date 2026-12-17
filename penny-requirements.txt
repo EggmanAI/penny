@@ -1,0 +1,19 @@
+# Everything Penny needs besides the engine itself (pip install -e .)
+PySide6_Essentials==6.12.1
+shiboken6==6.12.1
+comtypes==1.5.0
+pycaw==20260927
+psutil==7.2.2
+kokoro-onnx==0.6.1
+onnx-asr==0.13.0
+onnxruntime==1.32.0
+sounddevice==0.5.6
+# Reading along in PDFs that are open in any program
+pypdfium2==5.15.2
+winrt-runtime==4.2.1
+winrt-Windows.Foundation==4!10.0.28000.3231
+winrt-Windows.Foundation.Collections==4!10.0.28000.3231
+winrt-Windows.Globalization==4!10.0.28000.3231
+winrt-Windows.Graphics.Imaging==4!10.0.28000.3231
+winrt-Windows.Media.Ocr==4!10.0.28000.3231
+winrt-Windows.Storage.Streams==4!10.0.28000.3231

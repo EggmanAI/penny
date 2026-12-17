@@ -1,0 +1,4 @@
+# Penny speed settings.
+fps = 12                      # notice screen changes sooner
+app_response_timeout_s = 0.8  # longest wait for the screen to react
+max_turns = 20                # enough steps for longer tasks
