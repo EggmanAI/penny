@@ -61,7 +61,7 @@ DONE_DRAWING = re.compile(
     r"(?:is|was) (?:this|that|it) (?:right|correct|good)|how(?:'s| is) (?:this|that|it)|look|finished)\W*(?:penny)?\W*$", re.I)
 FOLLOW_UP_S = 10  # after an answer the line stays this long
 # "Penny" opens a conversation: she hears everything for this long after each answer, then only her name.
-TALK_S, STUDY_S = 90, 900  # on the board or in a PDF there are long silences: you read, think and write
+TALK_S, STUDY_S = 10, 900  # on the board or in a PDF there are long silences: you read, think and write
 # At the board these close it, whatever else is said: it never depends on the model.
 SHUT = r"(?:close|leave|exit|quit|hide|shut|get (?:me )?(?:out|off)(?: of)?|put away|get rid of|turn off)"
 CLOSE_IT = re.compile(
@@ -1187,7 +1187,7 @@ class Penny(QObject):
         QApplication.clipboard().setText(text)
 
     def screenshot(self):
-        screen = QApplication.screenAt(QCursor.pos()) or QApplication.primaryScreen()
+        screen = QApplication.primaryScreen()
         picture = screen.grabWindow(0)
         folder = Path(QStandardPaths.writableLocation(QStandardPaths.PicturesLocation)) / "Screenshots"
         folder.mkdir(parents=True, exist_ok=True)

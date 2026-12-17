@@ -134,7 +134,7 @@ def say(p, text, named=False):
 
 def test_her_name_opens_a_conversation(penny):
     penny.on_speech({"ev": "wake"})
-    assert penny.open and ("always", True) in penny.sent_ and 80_000 < penny.linger.interval() <= 90_000
+    assert penny.open and ("always", True) in penny.sent_ and 8_000 < penny.linger.interval() <= 10_000
     say(penny, "the moon landing")  # right after the name, whatever it is
     assert penny.asked == ["the moon landing"] and not penny.follow_up
     penny.keep_listening()

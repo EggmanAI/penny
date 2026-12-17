@@ -111,7 +111,7 @@ class Stage(Board):
         if self.on:
             self.put_by()
             self.bar.hide()
-        screen = QApplication.screenAt(QCursor.pos()) or QApplication.primaryScreen()
+        screen = QApplication.primaryScreen()
         area, scale = screen.geometry(), screen.devicePixelRatio()
         self.world, self.way, self.t, self.early = world, 0, 0.0, []
         self.setFixedSize(area.size())

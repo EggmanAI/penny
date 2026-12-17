@@ -4,7 +4,7 @@ Penny is a pencil who lives on your Windows screen, talks with you, and draws wh
 
 [![Penny draws while she explains](media/penny-demo.gif)](media/penny-demo.mp4)
 
-**[Watch the video with sound](media/penny-demo.mp4)** (73 seconds). The answers, her voice and the drawings are Penny's own; the person asking is a computer voice, and the waits are cut.
+**[Watch the video with sound](media/penny-demo.mp4)** (3 and a half minutes). The answers, her voice and the lesson drawings are Penny's own; I'm the one asking. The waits and one failed try at opening a PDF are cut.
 
 ## What it feels like
 

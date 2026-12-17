@@ -60,9 +60,9 @@ def test_other_talk_is_not_her_name(said):
 
 
 def test_she_waits_for_the_end_of_a_thought():
-    assert speech.patience("What is photosynthesis?") <= 0.4 and speech.patience("Stop.") <= 0.4
+    assert speech.patience("What is photosynthesis?") <= 0.7 and speech.patience("Stop.") <= 0.4
     assert speech.patience("Teach me.") > 1 and speech.patience("So the mitochondria is the") > 1
-    assert 0.4 < speech.patience("Open my history homework please.") < 0.7
+    assert 0.9 < speech.patience("Open my history homework please.") < 1.2
 
 
 def test_the_first_words_are_short_so_speaking_starts_at_once():

@@ -68,12 +68,12 @@ UNFINISHED = re.compile(
 def patience(text):
     """How long a pause ends what is being said: short after a whole question, long in the middle of a thought."""
     if text.rstrip().endswith("?"):
-        return 0.40 if len(text.split()) < 7 else 0.55  # a long one often goes on
+        return 0.70 if len(text.split()) < 7 else 1.0  # a long one often goes on
     if UNFINISHED.search(text):
-        return 1.15
+        return 1.8
     if re.match(r"^\W*(?:stop|wait|yes|yeah|no|okay|next|clear)\W*$", text, re.I):
         return 0.40
-    return 0.50 if len(text.split()) > 3 else 0.62
+    return 1.1
 
 
 SHORT = re.compile(r"^\W*(?:y[aeu]\w{0,3}|yeah\W.*|sure|okay|ok|no|nope|nah|stop)\W*$", re.I)  # a yes or a no, however it was spelled

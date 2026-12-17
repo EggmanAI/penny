@@ -75,6 +75,8 @@ def display_in_use() -> DisplayGeometry | None:
     from .displays_win import front_window_center
 
     displays = list_displays()
+    if displays and sys.platform == "win32":  # Penny looks at and draws on the main monitor only
+        return displays[0]
     for spot in (front_window_center, cursor_position):
         if (at := spot()) is not None and (found := display_at(*at, displays)) is not None:
             return found

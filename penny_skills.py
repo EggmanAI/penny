@@ -117,7 +117,7 @@ SIMPLE = [  # (what is said, skill, arguments)
     (r"(?:talk|speak|go) slower", "voice", ["slower"]),
     (r"(?:use|switch to|change to)(?: a| the| your)? (male|female|british|deep) voice", "voice", None),
     (r"(?:change|switch) (?:your )?voice", "voice", ["next"]),
-    (r"(?:silent mode|stop talking out loud|don't talk|text only|mute yourself)(?: on)?", "voice", ["silent"]),
+    (r"(?:silent mode|stop talking out loud|text only|mute yourself)(?: on)?", "voice", ["silent"]),
     (r"(?:silent mode off|talk again|talk out loud|unmute yourself|start talking(?: again)?)", "voice", ["aloud"]),
     (r"(?:what do you (?:know|remember)(?: about me)?|show(?: me)? (?:your memory|what you remember))", "memory", []),
     (r"(?:show|read|what(?:'s| is| are))(?: me)? (?:my )?(?:timers?|reminders?|alarms?)", "timers", []),
