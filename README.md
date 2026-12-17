@@ -2,7 +2,9 @@
 
 Penny is a pencil who lives on your Windows screen, talks with you, and draws while she teaches.
 
-<!-- demo video here -->
+[![Penny draws while she explains](media/penny-demo.gif)](media/penny-demo.mp4)
+
+**[Watch the video with sound](media/penny-demo.mp4)** (73 seconds). The answers, her voice and the drawings are Penny's own; the person asking is a computer voice, and the waits are cut.
 
 ## What it feels like
 
@@ -111,4 +113,11 @@ Penny is open source. If you run into a bug, have an idea for a study world or l
 
 Penny is released under the MIT licence.
 
-Built on [Freefall](https://github.com/walidboulanouar/freefall) (MIT licence), with local speech powered by [NVIDIA Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) (CC BY 4.0) and [Kokoro](https://github.com/thewh1teagle/kokoro-onnx).
+Penny would not exist without two open-source projects, both under the MIT licence:
+
+- **[Open Skydive](https://github.com/Anil-matcha/open-skydive)** by Anil Matcha and contributors: the voice-and-screen agent this project started from.
+- **[Freefall](https://github.com/walidboulanouar/freefall)** by Walid Boulanouar and contributors: the engine inside Penny that sees the screen and works the mouse and keyboard (in `src/freefall`).
+
+Like them, Penny is an open-source alternative to OpenAI Skydive, made for learning. She is an independent project and has nothing to do with OpenAI.
+
+Her ears and voice: local speech powered by [NVIDIA Parakeet](https://huggingface.co/nvidia/parakeet-tdt-0.6b-v2) (CC BY 4.0) and [Kokoro](https://github.com/thewh1teagle/kokoro-onnx).

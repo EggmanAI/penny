@@ -158,6 +158,22 @@ def test_text_beside_the_page_never_covers_it(desk):
     assert m.words.box.left() > paper.right()
 
 
+def test_a_long_formula_stays_beside_the_page(desk):
+    paper = desk.desk.sheet(0)
+    m = put(desk, int(paper.right()) + 20, 80, r"$6CO_2 + 6H_2O + light \rightarrow C_6H_{12}O_6 + 6O_2$")
+    assert m.words.box.left() > paper.right() and m.words.box.right() <= desk.area().right() + 2
+
+
+def test_a_note_does_not_take_the_next_line(desk):
+    from penny_sheet import Sheet, kept
+
+    view = desk.desk.view(0)
+    mark = kept(view, "note", "Primary Source", "", "x")
+    spot = view.stretch(0, mark["first"], mark["last"])
+    room = Sheet.room_for(None, view, spot, "a source from the very time itself, written down by somebody")
+    assert room is None or len(room[3]) == 1
+
+
 def test_what_is_written_on_a_pdf_is_there_next_time(desk, tmp_path):
     from penny_desk import Drawer
 

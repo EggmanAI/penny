@@ -115,7 +115,8 @@ class Sheet(Board):
             spot = QRectF(x, y + h * 0.24 / lines_in[0], w, h - h * 0.46 / lines_in[0]).adjusted(2, 0, -2, 0)  # the ink, not the air around it
             return not any(spot.intersects(s) for s in solid)
 
-        for size in (0.98, 0.84, 0.72, 0.62):
+        # First on one line, rather a little smaller: a second line would take the place of the next word in a list.
+        for size, most in ((0.98, 1), (0.84, 1), (0.74, 1), (0.98, 9), (0.84, 9), (0.72, 9), (0.62, 9)):
             px = max(11.0, min(34.0, tall * size))
             tries = []
             if blank is not None:
@@ -127,6 +128,8 @@ class Sheet(Board):
                 if wide < px * 5:
                     continue
                 lines, w, h = wrapped(text, px, wide)
+                if len(lines) > max(most, text.count("\n") + 1):
+                    continue
                 lines_in[0] = len(lines)
                 if y is None:  # on the same line: its middle meets the middle of the print
                     y = (y0 + bottom) / 2 - h / len(lines) * 0.54

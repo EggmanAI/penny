@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "A pencil who lives on your Windows screen, talks with you and draws while she teaches"
 readme = "README.md"
 license = { text = "MIT" }
+keywords = ["skydive", "skydive-alternative", "open-skydive", "freefall", "ai-tutor", "voice-assistant", "education", "whiteboard", "study", "pdf", "claude", "openrouter", "llm", "ai-agent", "computer-use", "windows", "python", "pyside6", "text-to-speech", "open-source"]
 requires-python = ">=3.11"
 authors = [{ name = "Freefall contributors" }]
 classifiers = [

@@ -630,6 +630,11 @@ class Stage(Board):
             lines, *_ = wrapped(mark.text, 0, wide, mark.words.font)
             mark.text = ("# " if mark.title else "") + "\n".join(lines)
             mark.words = Words(mark)
+            if mark.words.size.x() > wide + 8:  # one long formula: it cannot be broken, but it can be smaller
+                mark.text = ("# " if mark.title else "") + mark.text
+                mark.look = copy.copy(mark.look)
+                mark.look.letters *= max(0.3, wide / mark.words.size.x())
+                mark.words = Words(mark)
         mark.words.put(QPointF(left if here else area.left() + 14, mark.at.y()))
 
     def make_room(self, mark):
